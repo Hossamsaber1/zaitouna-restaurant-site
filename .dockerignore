@@ -1,0 +1,9 @@
+.git
+.github
+preview
+node_modules
+*.md
+!README.md
+.dockerignore
+docker-compose.yml
+Caddyfile

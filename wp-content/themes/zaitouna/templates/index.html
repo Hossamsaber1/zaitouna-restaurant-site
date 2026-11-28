@@ -1,0 +1,19 @@
+<!-- wp:template-part {"slug":"header","theme":"zaitouna"} /-->
+
+<!-- wp:group {"tagName":"main","className":"zt-section","layout":{"type":"constrained"}} -->
+<main class="wp-block-group zt-section">
+	<!-- wp:query {"query":{"perPage":10,"postType":"post"},"layout":{"type":"constrained"}} -->
+	<div class="wp-block-query">
+		<!-- wp:post-template -->
+			<!-- wp:post-title {"isLink":true,"fontSize":"xl"} /-->
+			<!-- wp:post-featured-image /-->
+			<!-- wp:post-excerpt /-->
+			<!-- wp:post-date /-->
+			<!-- wp:separator /-->
+		<!-- /wp:post-template -->
+	</div>
+	<!-- /wp:query -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","theme":"zaitouna"} /-->

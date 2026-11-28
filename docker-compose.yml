@@ -1,0 +1,53 @@
+# Zaitouna demo site - full stack in two containers.
+# Works locally (http://localhost:8080) and on a VPS with a real DOMAIN (auto-HTTPS via Caddy).
+
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    environment:
+      # WordPress config baked at container start.
+      WORDPRESS_CONFIG_EXTRA: |
+        define('DISALLOW_FILE_EDIT', true);
+        define('DISALLOW_FILE_MODS', false);
+        define('WP_DEFAULT_THEME', 'zaitouna');
+        define('FORCE_SSL_ADMIN', true);
+        define('AUTOMATIC_UPDATER_DISABLED', false);
+        define('WP_AUTO_UPDATE_CORE', 'minor');
+        define('FQDB', '/var/www/html/wp-content/database/site.sqlite');
+    volumes:
+      - wp_uploads:/var/www/html/wp-content/uploads
+      - wp_db:/var/www/html/wp-content/database
+    networks:
+      - internal
+    expose:
+      - "80"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "${HTTP_PORT:-8080}:80"
+      - "443:443"
+    environment:
+      # On a VPS: DOMAIN=zaitouna.example.com  -> automatic HTTPS.
+      # Locally: leave unset -> plain HTTP on ${HTTP_PORT:-8080}.
+      DOMAIN: ${DOMAIN:-}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - internal
+    depends_on:
+      - web
+
+volumes:
+  wp_uploads:
+  wp_db:
+  caddy_data:
+  caddy_config:
+
+networks:
+  internal:
+    driver: bridge
