@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# Zaitouna - demo restaurant site. WordPress + SQLite, no MySQL needed.
+# Zaitouna - demo restaurant website. WordPress + SQLite, no MySQL needed.
 # One image holds the CMS, the theme and the security hardening.
 
 FROM wordpress:php8.3-apache
@@ -9,6 +9,9 @@ FROM wordpress:php8.3-apache
 # Contact Form 7: reservation/contact forms.
 # TODO: pin exact plugin versions once the first build passes, for reproducible builds.
 RUN set -eux; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends curl unzip; \
+    rm -rf /var/lib/apt/lists/*; \
     a2enmod headers expires rewrite; \
     curl -fsSL "https://downloads.wordpress.org/plugin/sqlite-database-integration.latest-stable.zip" -o /tmp/sqlite.zip; \
     unzip -q /tmp/sqlite.zip -d /usr/src/wordpress/wp-content/plugins/; \
