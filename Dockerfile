@@ -7,16 +7,16 @@ FROM wordpress:php8.3-apache
 # --- CMS plugins -------------------------------------------------------------
 # SQLite Database Integration: runs WordPress without a database server.
 # Contact Form 7: reservation/contact forms.
-# TODO: pin exact plugin versions once the first build passes, for reproducible builds.
+# Plugin versions are pinned so the image is reproducible; bump them deliberately.
 RUN set -eux; \
     apt-get update; \
     apt-get install -y --no-install-recommends curl unzip; \
     rm -rf /var/lib/apt/lists/*; \
     a2enmod headers expires rewrite; \
-    curl -fsSL "https://downloads.wordpress.org/plugin/sqlite-database-integration.latest-stable.zip" -o /tmp/sqlite.zip; \
+    curl -fsSL "https://downloads.wordpress.org/plugin/sqlite-database-integration.3.2.0.zip" -o /tmp/sqlite.zip; \
     unzip -q /tmp/sqlite.zip -d /usr/src/wordpress/wp-content/plugins/; \
-    cp /usr/src/wordpress/wp-content/plugins/sqlite-database-integration/db.php /usr/src/wordpress/wp-content/db.php; \
-    curl -fsSL "https://downloads.wordpress.org/plugin/contact-form-7.latest-stable.zip" -o /tmp/cf7.zip; \
+    cp /usr/src/wordpress/wp-content/plugins/sqlite-database-integration/db.copy /usr/src/wordpress/wp-content/db.php; \
+    curl -fsSL "https://downloads.wordpress.org/plugin/contact-form-7.6.2.6.zip" -o /tmp/cf7.zip; \
     unzip -q /tmp/cf7.zip -d /usr/src/wordpress/wp-content/plugins/; \
     rm -f /tmp/sqlite.zip /tmp/cf7.zip; \
     chown -R www-data:www-data /usr/src/wordpress/wp-content
