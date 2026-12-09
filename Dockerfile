@@ -10,6 +10,7 @@ FROM wordpress:php8.3-apache
 # Plugin versions are pinned so the image is reproducible; bump them deliberately.
 RUN set -eux; \
     apt-get update; \
+    apt-get -y upgrade; \
     apt-get install -y --no-install-recommends curl unzip; \
     rm -rf /var/lib/apt/lists/*; \
     a2enmod headers expires rewrite; \
