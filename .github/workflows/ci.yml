@@ -40,6 +40,15 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
+      - name: Trivy findings (table, written to the log)
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: ${{ env.IMAGE }}:${{ github.sha }}
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          format: 'table'
+          exit-code: '0'
+
       # Security gate: the pipeline fails on HIGH or CRITICAL findings.
       - name: Trivy image scan
         uses: aquasecurity/trivy-action@v0.36.0
